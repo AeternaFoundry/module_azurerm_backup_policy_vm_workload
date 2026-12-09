@@ -63,5 +63,15 @@ resource "azurerm_backup_policy_vm_workload" "backup_policy_vm_workloads" {
     compression_enabled = each.value.settings.compression_enabled
     time_zone           = each.value.settings.time_zone
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
